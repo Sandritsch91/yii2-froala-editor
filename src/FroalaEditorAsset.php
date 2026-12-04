@@ -11,7 +11,8 @@ class FroalaEditorAsset extends AssetBundle
         'css/froala-theme.css',
     ];
     public $js = [
-        'js/froala-link.js'
+        'js/froala-link.js',
+        'js/froala-link-encoding.js'
     ];
     public $depends = [
         'froala\froalaeditor\FroalaEditorAsset'
