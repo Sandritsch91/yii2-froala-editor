@@ -1,11 +1,16 @@
-/* globals window,FroalaEditor:false */
-(function (FE) {
+/* globals window */
+(function () {
     "use strict";
 
     // Froala 4.5 runs encodeURI over every inserted link url, so an already encoded url is encoded twice
     // (%20 -> %2520). Revert that on the links the insert changed.
-    if (FE.PLUGINS.link) {
+    // The widget calls this before it creates an editor: this file may be loaded before froala and its link plugin.
+    window.froalaLinkEncoding = function (FE) {
         var link = FE.PLUGINS.link;
+        if (!link || link.keepsEncoding) {
+            return;
+        }
+
         FE.PLUGINS.link = function (editor) {
             var plugin = new link(editor);
 
@@ -32,5 +37,6 @@
 
             return plugin;
         };
-    }
-})(FroalaEditor);
+        FE.PLUGINS.link.keepsEncoding = true;
+    };
+})();

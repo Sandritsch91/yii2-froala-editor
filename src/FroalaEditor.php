@@ -5,6 +5,7 @@ namespace sandritsch91\yii2\froala;
 use froala\froalaeditor\FroalaEditorWidget;
 use yii\base\InvalidConfigException;
 use yii\helpers\ArrayHelper;
+use yii\web\View;
 
 class FroalaEditor extends FroalaEditorWidget
 {
@@ -56,6 +57,13 @@ class FroalaEditor extends FroalaEditorWidget
      */
     public function run(): void
     {
+        // before the editor is created, froala and its plugins are loaded by then
+        $this->view->registerJs(
+            'if (window.froalaLinkEncoding) { window.froalaLinkEncoding(FroalaEditor); }',
+            View::POS_READY,
+            'froala-link-encoding'
+        );
+
         parent::run();
 
         FroalaEditorAsset::register($this->view);
